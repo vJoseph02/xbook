@@ -153,15 +153,19 @@ if (fs.existsSync(startServerSrc)) {
 }
 
 console.log("8. Copying node binary to Tauri resources...");
-const systemNode = "/Users/megov/.local/bin/node";
-const destNode = path.join(tauriBinDir, "node");
-if (fs.existsSync(systemNode)) {
-  fs.copyFileSync(systemNode, destNode);
-  fs.chmodSync(destNode, 0o755); // make executable
-  console.log(`Copied node binary from ${systemNode} to ${destNode}`);
-} else {
+const systemNode = process.execPath;
+const nodeBinaryName = process.platform === "win32" ? "node.exe" : "node";
+const destNode = path.join(tauriBinDir, nodeBinaryName);
+
+if (!fs.existsSync(systemNode)) {
   console.error(`ERROR: Node binary not found at ${systemNode}`);
   process.exit(1);
 }
+
+fs.copyFileSync(systemNode, destNode);
+if (process.platform !== "win32") {
+  fs.chmodSync(destNode, 0o755);
+}
+console.log(`Copied Node binary from ${systemNode} to ${destNode}`);
 
 console.log("Standalone desktop build complete! Location: src-tauri/resources/");

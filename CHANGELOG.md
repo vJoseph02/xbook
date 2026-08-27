@@ -10,6 +10,11 @@ and this project aims to follow [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 - GitHub release-note changelog link uses a `/blame/` URL because `/blob/…/CHANGELOG.md` 404s from the release page.
+- Desktop packaging now bundles the active Node runtime and launches `node.exe` on Windows.
+
+### Added
+
+- Windows desktop builds produce an NSIS installer through `npm run build:desktop:windows`.
 
 ## [0.4.3] - 2026-08-17
 

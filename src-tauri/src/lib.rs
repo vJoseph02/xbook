@@ -7,6 +7,12 @@ use tauri::Manager;
 
 struct ServerProcess(Arc<Mutex<Option<Child>>>);
 
+#[cfg(target_os = "windows")]
+const NODE_BINARY: &str = "node.exe";
+
+#[cfg(not(target_os = "windows"))]
+const NODE_BINARY: &str = "node";
+
 fn open_url_in_system_browser(url: &str) {
   println!("Opening URL in system browser: {}", url);
   #[cfg(target_os = "macos")]
@@ -69,7 +75,7 @@ pub fn run() {
       } else {
         // Production mode: spawn local Next.js node server
         let resource_dir = app.path().resource_dir().expect("failed to get resource dir");
-        let node_path = resource_dir.join("resources").join("bin").join("node");
+        let node_path = resource_dir.join("resources").join("bin").join(NODE_BINARY);
         let server_path = resource_dir.join("resources").join("server").join("start-server.js");
 
         println!("Spawning background desktop server using node: {:?} with script: {:?}", node_path, server_path);

@@ -185,7 +185,7 @@ Composition ID: `XBookTrailer`. Optional real screenshots go in `promo/trailer/p
 
 ## Desktop Application (Tauri)
 
-XBook Console can be packaged as a standalone macOS desktop application using Tauri.
+XBook Console can be packaged as a standalone macOS or Windows desktop application using Tauri.
 
 ### Desktop Commands
 
@@ -195,6 +195,14 @@ npm run build:desktop
 npx tauri build
 ```
 This will compile the Next.js production build, copy all backend assets (including Prisma migrations and the local Node.js binary), compile the Rust runner, and generate the final packaged `.app` bundle at `src-tauri/target/release/bundle/macos/xbook.app`.
+
+On Windows, install the [Tauri Windows prerequisites](https://v2.tauri.app/start/prerequisites/#windows), then run:
+
+```powershell
+npm run build:desktop:windows
+```
+
+The Windows build uses the platform-specific Tauri configuration in `src-tauri/tauri.windows.conf.json` and generates an NSIS installer in `src-tauri/target/release/bundle/nsis/`. The build bundles the same Node executable that runs the build script, so use a supported 64-bit Node.js installation. Windows updater artifacts remain disabled until the release manifest and signing pipeline publish a Windows target.
 
 ### Under the Hood
 
